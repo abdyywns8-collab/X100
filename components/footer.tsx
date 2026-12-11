@@ -27,9 +27,8 @@ export default function Footer() {
           viewport={{ once: true }}
         >
           <div className="flex items-center gap-3 mb-4">
-            {/* <Logo /> */}
-            <Link href="/" className="font-old-london text-2xl font-bold inline-block text-foreground">
-              X100
+            <Link href="/" aria-label="MOH Production home" className="inline-flex items-center">
+              <Logo className="h-7 md:h-8" />
             </Link>
           </div>
           <p className="text-muted-foreground max-w-md mb-6 max-w-xs">

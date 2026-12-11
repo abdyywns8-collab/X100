@@ -69,14 +69,12 @@ export default function Header() {
         <div className="flex justify-between items-center h-full">
           {/* Logo and Brand */}
           <div className="flex-shrink-0 flex items-center gap-3">
-            {/* <Logo /> */}
             <Link
               href="/"
-              className={`font-old-london p-3 text-2xl  duration-300w-10 h-10 flex items-center justify-center rounded-full bg-background/90 text-primary transition-colors ${
-                isScrolled || pathname !== "/" ? "text-primary" : "text-primary"
-              }`}
+              aria-label="MOH Production home"
+              className="flex items-center justify-center h-10 px-4 rounded-full bg-background/90 transition-colors"
             >
-              X100
+              <Logo priority className="h-5 sm:h-6 md:h-5 lg:h-7" />
             </Link>
           </div>
         
@@ -128,7 +126,10 @@ export default function Header() {
             transition={{ type: "spring", damping: 25, stiffness: 300 }}
             className="fixed inset-0 z-[100] bg-primary-foreground backdrop-blur-lg flex flex-col min-h-screen rounded-3xl border-border border-[1px] "
           >
-            <div className="p-4 flex justify-end">
+            <div className="p-4 flex items-center justify-between">
+              <Link href="/" aria-label="MOH Production home" className="pl-2" onClick={() => setIsMenuOpen(false)}>
+                <Logo className="h-6" />
+              </Link>
               <motion.button
                 whileTap={{ scale: 0.95 }}
                 type="button"
