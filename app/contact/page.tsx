@@ -19,7 +19,7 @@ export default function ContactPage() {
       <section className="relative h-[50vh] w-full">
         <Image
           src="/new zealand/new-zealand-17.jpg?height=800&width=1920"
-          alt="Contact X100"
+          alt="Documentary photography by Khalil Mokran"
           fill
           priority
           className="object-cover"
@@ -68,7 +68,8 @@ export default function ContactPage() {
                 {
                   icon: <Mail className="text-primary mt-1" size={20} />,
                   title: "Email",
-                  content: "contact@x100.com",
+                  content: "me@khaliil.pro",
+                  href: "mailto:me@khaliil.pro",
                 },
                 {
                   icon: <MapPin className="text-primary mt-1" size={20} />,
@@ -87,7 +88,11 @@ export default function ContactPage() {
                   {item.icon}
                   <div>
                     <h3 className="font-medium">{item.title}</h3>
-                    <p className="text-primary/60">{item.content}</p>
+                    {item.href ? (
+                      <a href={item.href} className="text-primary/60">{item.content}</a>
+                    ) : (
+                      <p className="text-primary/60">{item.content}</p>
+                    )}
                   </div>
                 </motion.div>
               ))}
@@ -101,12 +106,9 @@ export default function ContactPage() {
               <h3 className="text-xl mb-4">Keep Up To Date</h3>
               <div className="flex flex-wrap gap-1">
                 {[
-                  { icon: <Instagram size={26} />, label: "Instagram", href: "https://github.com/lilxyzz" },
-                  { icon: <Twitter size={26} />, label: "Twitter", href: "https://github.com/lilxyzz" },
-                  { icon: <Facebook size={26} />, label: "Facebook", href: "https://github.com/lilxyzz" },
-                  { icon: <Youtube size={26} />, label: "Youtube", href: "https://github.com/lilxyzz" },
-                  // { icon: <Linkedin size={20} />, label: "Linkedin", href: "https://linkedin.com" },
-                  { icon: <Github size={26} />, label: "Github", href: "https://github.com/lilxyzz" },
+                  { icon: <Instagram size={26} />, label: "Instagram", href: "https://www.instagram.com/_khalil_mokran_officiel_" },
+                  { icon: <Facebook size={26} />, label: "Facebook", href: "https://www.facebook.com/share/1AAjKMqvLW/" },
+                  { icon: <Github size={26} />, label: "GitHub", href: "https://github.com/khalilx0x01" },
                 ].map((item) => (
                   <motion.a
                     key={item.label}

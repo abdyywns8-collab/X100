@@ -71,7 +71,7 @@ export default function Header() {
           <div className="flex-shrink-0 flex items-center gap-3">
             <Link
               href="/"
-              aria-label="MOH Production home"
+              aria-label="Khalil Mokran home"
               className="flex items-center justify-center h-10 px-4 rounded-full bg-background/90 transition-colors"
             >
               <Logo priority className="h-5 sm:h-6 md:h-5 lg:h-7" />
@@ -127,7 +127,7 @@ export default function Header() {
             className="fixed inset-0 z-[100] bg-primary-foreground backdrop-blur-lg flex flex-col min-h-screen rounded-3xl border-border border-[1px] "
           >
             <div className="p-4 flex items-center justify-between">
-              <Link href="/" aria-label="MOH Production home" className="pl-2" onClick={() => setIsMenuOpen(false)}>
+              <Link href="/" aria-label="Khalil Mokran home" className="pl-2" onClick={() => setIsMenuOpen(false)}>
                 <Logo className="h-6" />
               </Link>
               <motion.button

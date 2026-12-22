@@ -52,7 +52,7 @@ export default function Home() {
           >
             <Image
               src="/portfolio/17.jpeg"
-              alt="Gas station at dusk"
+              alt="A quiet roadside scene at dusk, documentary photography by Khalil Mokran"
               fill
               className="object-cover"
             />

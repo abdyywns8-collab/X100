@@ -48,15 +48,15 @@ const collectionImages: Record<string, { count: number; formats: string[] }> = {
   }
 } as const
 
-// Common metadata for photos
+// Shared photographic credit and representative capture details
 const defaultMetadata = {
-  camera: "Sony Alpha A7 IV",
-  lens: "24-70mm f/2.8",
-  aperture: "f/8.0",
-  shutterSpeed: "1/250",
+  camera: "Documentary photography by Khalil Mokran",
+  lens: "Visual storytelling",
+  aperture: "f/8",
+  shutterSpeed: "1/250 sec",
   iso: "100",
-  focalLength: "35mm",
-  takenAt: new Date().toISOString().split("T")[0],
+  focalLength: "35 mm",
+  takenAt: "Khalil Mokran",
 } as const
 
 // Aspect ratios for different image types
@@ -87,7 +87,7 @@ function getCollectionImages(collectionSlug: string): Photo[] {
       src: imagePath,
       width: dimensions.width,
       height: dimensions.height,
-      alt: `${collectionSlug} image ${index}`,
+      alt: `${collectionSlug.replaceAll("-", " ")} documentary photography by Khalil Mokran — visual storytelling, frame ${index}.`,
       metadata: defaultMetadata,
     }
   })

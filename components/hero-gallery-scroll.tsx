@@ -28,7 +28,7 @@ export function HeroGalleryScroll() {
             <img
               className="size-full object-cover object-center"
               src={imageUrl}
-              alt=""
+              alt={`Documentary photograph by Khalil Mokran, frame ${index + 1}`}
             />
           </BentoCell>
         ))}
@@ -88,7 +88,7 @@ export function HeroDemo1() {
             <img
               className="size-full object-cover object-center"
               src={imageUrl}
-              alt=""
+              alt={`Documentary photograph by Khalil Mokran, frame ${index + 1}`}
             />
           </BentoCell>
         ))}
@@ -135,7 +135,7 @@ export function HeroDemo2() {
               width="100%"
               height="100%"
               src={imageUrl}
-              alt=""
+              alt={`Documentary photograph by Khalil Mokran, frame ${index + 1}`}
             />
           </BentoCell>
         ))}
@@ -181,7 +181,7 @@ export function HeroDemo3() {
               width="100%"
               height="100%"
               src={imageUrl}
-              alt=""
+              alt={`Documentary photograph by Khalil Mokran, frame ${index + 1}`}
             />
           </BentoCell>
         ))}

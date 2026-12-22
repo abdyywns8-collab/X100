@@ -14,7 +14,7 @@ export default function Logo({ className, priority = false, sizes = "(min-width:
     <span className={cn("relative inline-flex max-w-full items-center h-8", className)}>
       <Image
         src="/logo/moh-production-logo-black.png"
-        alt="MOH Production"
+        alt="Khalil Mokran"
         width={2054}
         height={234}
         priority={priority}
@@ -24,7 +24,7 @@ export default function Logo({ className, priority = false, sizes = "(min-width:
       />
       <Image
         src="/logo/moh-production-logo-white.png"
-        alt="MOH Production"
+        alt="Khalil Mokran"
         width={2049}
         height={242}
         priority={priority}
