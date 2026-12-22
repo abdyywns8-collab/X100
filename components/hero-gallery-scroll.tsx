@@ -6,13 +6,14 @@ import AnimatedButton from "@/components/animated-button"
 import { ArrowRight } from "lucide-react"
 import { motion } from "framer-motion"
 import { ThemeToggle } from "@/components/theme-toggle"
+import Logo from "@/components/logo"
 
 const IMAGES = [
-  "/Morocco/cover.webp",
-  "/new zealand/cover.jpg",
-  "/Tokyo/cover.jpg",
-  "/Bali/cover.jpeg",
-  "/Iceland/cover.jpg",
+  "/portfolio/01.jpeg",
+  "/portfolio/02.jpeg",
+  "/portfolio/03.jpeg",
+  "/portfolio/04.jpeg",
+  "/portfolio/05.jpeg",
 ]
 
 export function HeroGalleryScroll() {
@@ -33,14 +34,14 @@ export function HeroGalleryScroll() {
         ))}
       </BentoGrid>
 
-      <ContainerScale className="relative z-10 text-center">
+      <ContainerScale className="relative z-10 w-[min(90vw,48rem)] text-center">
         <motion.h1
-          className="max-w-xl text-5xl tracking-tighter text-primary text-backdrop-invert"
+          className="mx-auto flex max-w-[min(90vw,48rem)] justify-center text-primary text-backdrop-invert"
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.3 }}
         >
-          X100
+          <Logo priority sizes="(min-width: 768px) 455px, 90vw" className="h-10 sm:h-12 md:h-16" />
         </motion.h1>
         <motion.p
           className="my-6 max-w-xl text-primary "
@@ -48,7 +49,8 @@ export function HeroGalleryScroll() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.4 }}
         >
-           A Next.js portfolio for professional photographers, designed to flawlessly showcase powerful visual stories.        </motion.p>
+          Cybersecurity Analyst (DFIR), Photojournalist &amp; Filmmaker. Crafting visual stories and securing digital systems.
+        </motion.p>
         <div className="flex items-center flex-col md:flex-row justify-center gap-4">
           <motion.div
             initial={{ opacity: 0, y: 20 }}

@@ -51,8 +51,8 @@ export default function Home() {
             viewport={{ once: true }}
           >
             <Image
-              src="/Morocco/morocco-9.webp?height=1000&width=800"
-              alt="Photographer at work"
+              src="/portfolio/17.jpeg"
+              alt="Gas station at dusk"
               fill
               className="object-cover"
             />

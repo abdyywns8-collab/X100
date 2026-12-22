@@ -16,7 +16,7 @@ export default function ShowcasePage() {
       {/* Hero Section */}
       <section className="relative h-[50vh] w-full">
         <Image
-          src="/Morocco/morocco-11.webp?height=800&width=1920"
+          src="/portfolio/10.jpeg"
           alt="Photography collections showcase"
           fill
           priority

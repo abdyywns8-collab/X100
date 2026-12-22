@@ -4,21 +4,22 @@ import { cn } from "@/lib/utils"
 type LogoProps = {
   className?: string
   priority?: boolean
+  sizes?: string
 }
 
 // Theme switching is CSS-driven via the `.dark` class (next-themes, attribute="class"),
 // so the correct logo renders immediately with no hydration flash.
-export default function Logo({ className, priority = false }: LogoProps) {
+export default function Logo({ className, priority = false, sizes = "(min-width: 1024px) 320px, 240px" }: LogoProps) {
   return (
-    <span className={cn("relative inline-flex items-center h-8", className)}>
+    <span className={cn("relative inline-flex max-w-full items-center h-8", className)}>
       <Image
         src="/logo/moh-production-logo-black.png"
         alt="MOH Production"
         width={2054}
         height={234}
         priority={priority}
-        sizes="(min-width: 1024px) 320px, 240px"
-        className="h-full w-auto select-none [.dark_&]:hidden"
+        sizes={sizes}
+        className="h-full w-auto max-w-full select-none [.dark_&]:hidden"
         draggable={false}
       />
       <Image
@@ -27,8 +28,8 @@ export default function Logo({ className, priority = false }: LogoProps) {
         width={2049}
         height={242}
         priority={priority}
-        sizes="(min-width: 1024px) 320px, 240px"
-        className="hidden h-full w-auto select-none [.dark_&]:block"
+        sizes={sizes}
+        className="hidden h-full w-auto max-w-full select-none [.dark_&]:block"
         draggable={false}
       />
     </span>
