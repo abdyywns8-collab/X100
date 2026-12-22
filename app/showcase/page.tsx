@@ -6,13 +6,14 @@ import CollectionGrid from "@/components/collection-grid"
 import TagFilters from "@/components/tag-filters"
 import Loading from "@/components/loading"
 import { motion } from "framer-motion"
+import FullGallery from "@/components/full-gallery"
 
 export default function ShowcasePage() {
   return (
     <div className="min-h-screen">
-      {/* Spacer for header
-      <div className="header-height"></div> */}
+      <FullGallery />
 
+      {/* Collections remain available below the full gallery */}
       {/* Hero Section */}
       <section className="relative h-[50vh] w-full">
         <Image
