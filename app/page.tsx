@@ -40,7 +40,7 @@ export default function Home() {
               Explore my collections from around the world, each with its own unique perspective and narrative.
             </p>
             <AnimatedButton href="/about" variant="outline" icon={<ArrowRight size={16} />}>
-              Learn More About khalil
+              Learn More About The Journey
             </AnimatedButton>
           </motion.div>
           <motion.div

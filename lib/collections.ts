@@ -105,7 +105,7 @@ const collections: Collection[] = [
   {
     id: "1",
     slug: "new-zealand",
-    title: "wedding",
+    title: "New Zealand Landscapes",
     description: "Breathtaking landscapes from across New Zealand",
     fullDescription:
       "New Zealand offers some of the most diverse and dramatic landscapes in the world. From the snow-capped Southern Alps to the pristine beaches of the Coromandel Peninsula, this collection captures the raw beauty and majesty of Aotearoa.",
@@ -117,7 +117,7 @@ const collections: Collection[] = [
   {
     id: "2",
     slug: "tokyo",
-    title: "luxury",
+    title: "Japan: Urban & Traditional",
     description: "The contrast between modern and traditional Japan",
     fullDescription:
       "Japan presents a fascinating juxtaposition of ultramodern urban environments and serene traditional settings. This collection explores the visual dialogue between Tokyo's neon-lit streets and the tranquil temples of Kyoto, capturing Japan's unique cultural identity.",
@@ -129,7 +129,7 @@ const collections: Collection[] = [
   {
     id: "3",
     slug: "bali",
-    title: "ART",
+    title: "Bali: Island of the Gods",
     description: "Tropical paradise and cultural heritage of Bali",
     fullDescription:
       "Known as the Island of the Gods, Bali captivates with its dramatic landscapes, vibrant cultural heritage, and spiritual atmosphere. This collection documents the island's terraced rice fields, ancient temples, pristine beaches, and the warmth of Balinese people.",
