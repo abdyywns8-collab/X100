@@ -9,6 +9,8 @@ import Image from "next/image"
 import { HeroGalleryScroll } from "@/components/hero-gallery-scroll"
 import { DynamicFrame } from "@/components/dynamic-frame"
 import { LayoutGridDemo } from "@/components/layout-image-grid"
+import DfirLab from "@/components/dfir-lab"
+import { WorldOnly } from "@/components/world-provider"
 
 export default function Home() {
   return (
@@ -16,6 +18,11 @@ export default function Home() {
       {/* Spacer for header */}
       <div className="header-height"></div>
 
+      <WorldOnly world="dfir">
+        <DfirLab />
+      </WorldOnly>
+
+      <WorldOnly world="production">
       {/* Hero Section with Slider */}
       <HeroGalleryScroll />
 
@@ -66,6 +73,7 @@ export default function Home() {
 
       {/* Layout Grid Section */}
       <LayoutGridDemo />
+      </WorldOnly>
 
        {/* Call to Action */}
       <section className="z-10 min-w-[90%] justify-self-center mr-4 ml-4 py-20 lg:my-20 sm:mt-0 sm:mb-20 px-4 md:px-8 px-2 rounded-3xl border-[1px] border-border">

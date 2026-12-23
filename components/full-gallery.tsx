@@ -60,14 +60,13 @@ export default function FullGallery() {
               id="full-gallery-heading"
               className="text-balance font-old-london text-5xl leading-none text-foreground sm:text-6xl md:text-7xl"
             >
-              Full Gallery
+              Gallery
             </h1>
           </div>
 
           <div className="max-w-sm">
             <p className="text-sm leading-relaxed text-muted-foreground">
-              {GALLERY_IMAGES.length} frames across sport, city, portrait, and after hours. Select a frame to open the
-              full-screen view.
+              frames across sport, city, portrait, and after hours. Select a frame to open the full-screen view.
             </p>
             <p className="mt-3 font-mono text-[10px] uppercase tracking-[0.22em] text-muted-foreground/80">
               Khalil Mokran · MOH PRODUCTION

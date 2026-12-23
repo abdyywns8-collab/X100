@@ -107,20 +107,18 @@ const collections: Collection[] = [
     slug: "new-zealand",
     title: "wedding",
     description: "Breathtaking landscapes from across New Zealand",
-    fullDescription:
-      "New Zealand offers some of the most diverse and dramatic landscapes in the world. From the snow-capped Southern Alps to the pristine beaches of the Coromandel Peninsula, this collection captures the raw beauty and majesty of Aotearoa.",
+    fullDescription: "",
     coverImage: "/portfolio/11.jpeg",
     tags: ["Nature", "Landscape", "Mountains"],
     featured: true,
-    photos: getCollectionImages("new-zealand"),
+    photos: [],
   },
   {
     id: "2",
     slug: "tokyo",
     title: "luxury",
     description: "The contrast between modern and traditional Japan",
-    fullDescription:
-      "Japan presents a fascinating juxtaposition of ultramodern urban environments and serene traditional settings. This collection explores the visual dialogue between Tokyo's neon-lit streets and the tranquil temples of Kyoto, capturing Japan's unique cultural identity.",
+    fullDescription: "sooon",
     coverImage: "/portfolio/12.jpeg",
     tags: ["Urban", "Culture", "Architecture"],
     featured: true,

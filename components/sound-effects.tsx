@@ -11,7 +11,7 @@ import {
   type ReactNode,
 } from "react"
 
-type SoundKind = "shutter" | "nav" | "soft"
+type SoundKind = "shutter" | "nav" | "soft" | "switch"
 
 type SoundContextValue = {
   soundEnabled: boolean
@@ -25,7 +25,7 @@ const MASTER_VOLUME = 0.7
 const SoundContext = createContext<SoundContextValue | null>(null)
 
 function resolveSoundKind(value: string | undefined): SoundKind {
-  if (value === "shutter" || value === "nav" || value === "soft") return value
+  if (value === "shutter" || value === "nav" || value === "soft" || value === "switch") return value
   return "soft"
 }
 
@@ -103,6 +103,39 @@ export default function SoundEffects({ children }: { children: ReactNode }) {
 
   const playSynthClick = useCallback(
     (context: AudioContext, master: GainNode, kind: SoundKind) => {
+      if (kind === "switch") {
+        const start = context.currentTime
+        const thump = context.createOscillator()
+        const thumpGain = context.createGain()
+        thump.type = "triangle"
+        thump.frequency.setValueAtTime(260, start)
+        thump.frequency.exponentialRampToValueAtTime(90, start + 0.06)
+        thumpGain.gain.setValueAtTime(0.0001, start)
+        thumpGain.gain.exponentialRampToValueAtTime(0.32, start + 0.004)
+        thumpGain.gain.exponentialRampToValueAtTime(0.0001, start + 0.08)
+        thump.connect(thumpGain)
+        thumpGain.connect(master)
+        thump.start(start)
+        thump.stop(start + 0.1)
+
+        const tick = context.createBufferSource()
+        tick.buffer = getNoiseBuffer(context)
+        const tickFilter = context.createBiquadFilter()
+        tickFilter.type = "bandpass"
+        tickFilter.frequency.value = 3800
+        tickFilter.Q.value = 2.5
+        const tickGain = context.createGain()
+        tickGain.gain.setValueAtTime(0.0001, start)
+        tickGain.gain.exponentialRampToValueAtTime(0.18, start + 0.003)
+        tickGain.gain.exponentialRampToValueAtTime(0.0001, start + 0.03)
+        tick.connect(tickFilter)
+        tickFilter.connect(tickGain)
+        tickGain.connect(master)
+        tick.start(start)
+        tick.stop(start + 0.05)
+        return
+      }
+
       const noise = context.createBufferSource()
       noise.buffer = getNoiseBuffer(context)
 

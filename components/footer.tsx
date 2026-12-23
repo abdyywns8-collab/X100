@@ -58,11 +58,7 @@ export default function Footer() {
             Photojournalism · Film · Digital Forensics
           </p>
           <p className="mb-6 max-w-md text-sm leading-relaxed text-muted-foreground">
-            Independent visual stories and evidence-led digital investigations by Khalil Mokran (
-            <span lang="ar" dir="rtl" style={{ fontFamily: "var(--font-arabic)" }}>
-              الخليل مقرن
-            </span>
-            ).
+            Independent visual stories and evidence-led digital investigations by Khalil Mokran
           </p>
 
           <div className="flex items-center gap-2">
