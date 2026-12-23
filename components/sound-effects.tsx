@@ -1,173 +1,288 @@
 "use client"
 
-import { useEffect, useState, useRef } from "react"
+import {
+  createContext,
+  useCallback,
+  useContext,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+  type ReactNode,
+} from "react"
 
-// Helper function to detect mobile devices
-function isMobileDevice() {
-  if (typeof window === 'undefined') return false
-  
-  return /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(
-    navigator.userAgent
-  ) || (window.innerWidth <= 768)
+type SoundKind = "shutter" | "nav" | "soft"
+
+type SoundContextValue = {
+  soundEnabled: boolean
+  toggleSound: () => void
+  playSound: (kind?: SoundKind) => void
 }
 
-// Singleton for audio element to prevent multiple instances
-let globalAudioElement: HTMLAudioElement | null = null
-let globalAudioContainer: HTMLDivElement | null = null
-let setupComplete = false
+const SHUTTER_URL = "/Fuji Camera Shutter Sound.mp3"
+const MASTER_VOLUME = 0.7
 
-// Create a singleton audio element that can be reused across the app
-function getOrCreateAudioElement(): HTMLAudioElement | null {
-  // Early return if we're in a mobile environment
-  if (typeof window !== 'undefined' && isMobileDevice()) {
-    return null
-  }
+const SoundContext = createContext<SoundContextValue | null>(null)
 
-  // Return existing instance if already created
-  if (globalAudioElement) {
-    return globalAudioElement
-  }
-
-  try {
-    // First time setup - create container and audio element
-    if (!globalAudioContainer) {
-      globalAudioContainer = document.createElement('div')
-      globalAudioContainer.style.display = 'none'
-      document.body.appendChild(globalAudioContainer)
-    }
-
-    globalAudioElement = document.createElement('audio')
-    globalAudioElement.src = "/Fuji Camera Shutter Sound.mp3"
-    globalAudioElement.preload = "auto"
-    globalAudioElement.style.display = "none"
-    globalAudioElement.setAttribute('playsinline', 'true')
-    globalAudioElement.setAttribute('webkit-playsinline', 'true')
-    globalAudioElement.volume = 0.4
-    
-    // Append to container
-    globalAudioContainer.appendChild(globalAudioElement)
-    setupComplete = true
-    
-    return globalAudioElement
-  } catch (error) {
-    console.warn("Error creating audio singleton:", error)
-    return null
-  }
+function resolveSoundKind(value: string | undefined): SoundKind {
+  if (value === "shutter" || value === "nav" || value === "soft") return value
+  return "soft"
 }
 
-// SoundEffects component that adds click listeners to the document
-export default function SoundEffects() {
-  // Track if sound is enabled
+export default function SoundEffects({ children }: { children: ReactNode }) {
   const [soundEnabled, setSoundEnabled] = useState(true)
-  const [isMobile, setIsMobile] = useState(false)
-  const audioRef = useRef<HTMLAudioElement | null>(null)
 
-  useEffect(() => {
-    // Check if device is mobile on mount
-    const mobile = isMobileDevice()
-    setIsMobile(mobile)
-    
-    if (!mobile && !audioRef.current) {
-      // Use the singleton audio element
-      audioRef.current = getOrCreateAudioElement()
+  const enabledRef = useRef(true)
+  const contextRef = useRef<AudioContext | null>(null)
+  const masterRef = useRef<GainNode | null>(null)
+  const noiseRef = useRef<AudioBuffer | null>(null)
+  const shutterBufferRef = useRef<AudioBuffer | null>(null)
+  const shutterLoadRef = useRef<Promise<AudioBuffer | null> | null>(null)
+  const lastPlayedRef = useRef(0)
+
+  const getEngine = useCallback(() => {
+    if (typeof window === "undefined") return null
+
+    if (!contextRef.current) {
+      const AudioContextClass =
+        window.AudioContext || (window as typeof window & { webkitAudioContext?: typeof AudioContext }).webkitAudioContext
+      if (!AudioContextClass) return null
+
+      const context = new AudioContextClass()
+      const master = context.createGain()
+      master.gain.value = enabledRef.current ? MASTER_VOLUME : 0
+      master.connect(context.destination)
+
+      contextRef.current = context
+      masterRef.current = master
     }
 
-    // Also listen for resize events in case of orientation changes
-    const handleResize = () => {
-      setIsMobile(isMobileDevice())
-    }
-
-    window.addEventListener('resize', handleResize)
-    return () => window.removeEventListener('resize', handleResize)
+    return { context: contextRef.current, master: masterRef.current! }
   }, [])
 
-  useEffect(() => {
-    // Skip setting up listeners if on mobile
-    if (isMobile) return
+  const loadShutterBuffer = useCallback((context: AudioContext) => {
+    if (shutterBufferRef.current) return Promise.resolve(shutterBufferRef.current)
+    if (shutterLoadRef.current) return shutterLoadRef.current
 
-    // Click handler for links
-    const handleLinkClick = (e: MouseEvent) => {
-      if (!soundEnabled || !audioRef.current) return
+    shutterLoadRef.current = fetch(SHUTTER_URL)
+      .then((response) => {
+        if (!response.ok) throw new Error("Shutter sound unavailable")
+        return response.arrayBuffer()
+      })
+      .then((data) => context.decodeAudioData(data))
+      .then((buffer) => {
+        shutterBufferRef.current = buffer
+        return buffer
+      })
+      .catch(() => null)
 
-      const target = e.target as HTMLElement
-      const link = target.closest("a")
+    return shutterLoadRef.current
+  }, [])
 
-      // Only play sound for links
-      if (link && !link.classList.contains("no-sound")) {
-        try {
-          // Reset and play
-          audioRef.current.currentTime = 0
-          audioRef.current.play().catch((err) => {
-            console.warn("Could not play sound, disabling sound effects:", err)
-            setSoundEnabled(false)
-          })
-        } catch (error) {
-          console.warn("Error with audio, disabling sound effects:", error)
-          setSoundEnabled(false)
+  const getNoiseBuffer = useCallback((context: AudioContext) => {
+    if (noiseRef.current) return noiseRef.current
+
+    const length = Math.floor(context.sampleRate * 0.25)
+    const buffer = context.createBuffer(1, length, context.sampleRate)
+    const data = buffer.getChannelData(0)
+    for (let index = 0; index < length; index += 1) {
+      data[index] = Math.random() * 2 - 1
+    }
+    noiseRef.current = buffer
+    return buffer
+  }, [])
+
+  const warmUp = useCallback(() => {
+    const engine = getEngine()
+    if (!engine) return
+    if (engine.context.state === "suspended") {
+      void engine.context.resume().catch(() => {})
+    }
+    void loadShutterBuffer(engine.context)
+  }, [getEngine, loadShutterBuffer])
+
+  const playSynthClick = useCallback(
+    (context: AudioContext, master: GainNode, kind: SoundKind) => {
+      const noise = context.createBufferSource()
+      noise.buffer = getNoiseBuffer(context)
+
+      const filter = context.createBiquadFilter()
+      filter.type = "bandpass"
+      filter.frequency.value = kind === "shutter" ? 1900 : 2700
+      filter.Q.value = kind === "shutter" ? 0.8 : 1.2
+
+      const gain = context.createGain()
+      const now = context.currentTime
+      const duration = kind === "shutter" ? 0.11 : 0.045
+      const peak = kind === "shutter" ? 0.45 : 0.22
+
+      gain.gain.setValueAtTime(0.0001, now)
+      gain.gain.exponentialRampToValueAtTime(peak, now + 0.004)
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + duration)
+
+      noise.connect(filter)
+      filter.connect(gain)
+      gain.connect(master)
+      noise.start(now)
+      noise.stop(now + duration + 0.02)
+
+      if (kind === "shutter") {
+        const second = context.createBufferSource()
+        second.buffer = noise.buffer
+        const secondFilter = context.createBiquadFilter()
+        secondFilter.type = "bandpass"
+        secondFilter.frequency.value = 1200
+        secondFilter.Q.value = 1
+        const secondGain = context.createGain()
+        secondGain.gain.setValueAtTime(0.0001, now + 0.07)
+        secondGain.gain.exponentialRampToValueAtTime(0.3, now + 0.074)
+        secondGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.16)
+        second.connect(secondFilter)
+        secondFilter.connect(secondGain)
+        secondGain.connect(master)
+        second.start(now + 0.07)
+        second.stop(now + 0.18)
+      }
+    },
+    [getNoiseBuffer],
+  )
+
+  const playSound = useCallback(
+    (kind: SoundKind = "shutter") => {
+      if (!enabledRef.current || typeof window === "undefined") return
+
+      const nowMs = performance.now()
+      if (nowMs - lastPlayedRef.current < 40) return
+      lastPlayedRef.current = nowMs
+
+      const engine = getEngine()
+      if (!engine) return
+      const { context, master } = engine
+
+      const emit = () => {
+        if (!enabledRef.current) return
+
+        if (kind === "shutter" && shutterBufferRef.current) {
+          const source = context.createBufferSource()
+          source.buffer = shutterBufferRef.current
+          source.playbackRate.value = 0.98 + Math.random() * 0.04
+          const gain = context.createGain()
+          gain.gain.value = 0.95
+          source.connect(gain)
+          gain.connect(master)
+          source.start()
+          return
         }
+
+        if (kind === "shutter") {
+          void loadShutterBuffer(context)
+        }
+
+        playSynthClick(context, master, kind)
+      }
+
+      if (context.state === "suspended") {
+        void context
+          .resume()
+          .then(emit)
+          .catch(() => {})
+      } else {
+        emit()
+      }
+    },
+    [getEngine, loadShutterBuffer, playSynthClick],
+  )
+
+  const toggleSound = useCallback(() => {
+    const next = !enabledRef.current
+    enabledRef.current = next
+    setSoundEnabled(next)
+
+    const engine = getEngine()
+    if (!engine) return
+    const { context, master } = engine
+
+    if (next) {
+      if (context.state === "suspended") {
+        void context.resume().catch(() => {})
+      }
+      master.gain.cancelScheduledValues(context.currentTime)
+      master.gain.setTargetAtTime(MASTER_VOLUME, context.currentTime, 0.02)
+      void loadShutterBuffer(context)
+      window.setTimeout(() => {
+        if (enabledRef.current) playSound("soft")
+      }, 60)
+    } else {
+      master.gain.cancelScheduledValues(context.currentTime)
+      master.gain.setTargetAtTime(0, context.currentTime, 0.015)
+    }
+  }, [getEngine, loadShutterBuffer, playSound])
+
+  useEffect(() => {
+    const handleFirstGesture = () => warmUp()
+    window.addEventListener("pointerdown", handleFirstGesture, { once: true, passive: true })
+    return () => window.removeEventListener("pointerdown", handleFirstGesture)
+  }, [warmUp])
+
+  useEffect(() => {
+    const handleClick = (event: MouseEvent) => {
+      const target = event.target
+      if (!(target instanceof Element)) return
+
+      const tagged = target.closest<HTMLElement>("[data-sound]")
+      if (tagged) {
+        const kind = tagged.dataset.sound
+        if (kind === "none") return
+        playSound(resolveSoundKind(kind))
+        return
+      }
+
+      const anchor = target.closest("a")
+      if (anchor && !anchor.hasAttribute("download") && anchor.target !== "_blank") {
+        playSound("nav")
       }
     }
 
-    // Add event listener
-    document.addEventListener("click", handleLinkClick)
+    document.addEventListener("click", handleClick)
+    return () => document.removeEventListener("click", handleClick)
+  }, [playSound])
 
-    // Cleanup
-    return () => {
-      document.removeEventListener("click", handleLinkClick)
-    }
-  }, [soundEnabled, isMobile])
-
-  // Don't render anything - we're using the singleton audio element
-  // that was created in the useEffect
-  return null
-}
-
-// Cleanup function to be called on app unmount (rarely needed)
-export function cleanupAudioSingleton() {
-  if (globalAudioContainer && globalAudioContainer.parentNode) {
-    try {
-      globalAudioContainer.parentNode.removeChild(globalAudioContainer)
-      globalAudioElement = null
-      globalAudioContainer = null
-      setupComplete = false
-    } catch (e) {
-      console.warn("Error cleaning up audio:", e)
-    }
-  }
-}
-
-// Export the hook for direct use in components
-export function useShutterSound() {
-  const [isMobile, setIsMobile] = useState(false)
-  
   useEffect(() => {
-    // Check if device is mobile on mount
-    setIsMobile(isMobileDevice())
-    
-    // Initialize the audio element if not mobile and not already setup
-    if (!isMobileDevice() && !setupComplete) {
-      getOrCreateAudioElement()
+    return () => {
+      const context = contextRef.current
+      contextRef.current = null
+      masterRef.current = null
+      if (context && context.state !== "closed") {
+        void context.close().catch(() => {})
+      }
     }
   }, [])
 
-  // Simple function to play sound with error handling
-  const playShutterSound = () => {
-    // Don't play sounds on mobile
-    if (isMobile) return
-    
-    // Get the singleton audio element
-    const audio = globalAudioElement
-    if (!audio) return
+  const value = useMemo<SoundContextValue>(
+    () => ({ soundEnabled, toggleSound, playSound }),
+    [playSound, soundEnabled, toggleSound],
+  )
 
-    try {
-      audio.currentTime = 0
-      audio.play().catch((err) => {
-        console.warn("Could not play sound:", err)
-      })
-    } catch (error) {
-      console.warn("Error playing audio:", error)
-    }
+  return <SoundContext.Provider value={value}>{children}</SoundContext.Provider>
+}
+
+export function useSoundSettings() {
+  const context = useContext(SoundContext)
+  if (!context) {
+    throw new Error("useSoundSettings must be used inside SoundEffects")
   }
+  return context
+}
 
-  return { playShutterSound }
+export function useShutterSound() {
+  const context = useContext(SoundContext)
+
+  return useMemo(
+    () => ({
+      playShutterSound: () => context?.playSound("shutter"),
+      playNavSound: () => context?.playSound("nav"),
+      playSoftSound: () => context?.playSound("soft"),
+    }),
+    [context],
+  )
 }

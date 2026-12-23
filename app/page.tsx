@@ -31,16 +31,17 @@ export default function Home() {
             transition={{ duration: 0.6 }}
             viewport={{ once: true }}
           >
-            <h2 className="text-3xl md:text-4xl mb-6">The Art of Visual Storytelling</h2>
-            <p className="text-primary-secondary mb-6">
-              Every photograph tells a story, captures an emotion, and preserves a moment in time. My work focuses on
-              finding beauty in both grand landscapes and subtle details.
+            <h2 className="mb-6 text-3xl md:text-4xl">The Art of Visual Storytelling</h2>
+            <p className="mb-6 text-primary-secondary">
+              Every photograph begins with attention: to light, to gesture, and to the truth of the moment in front of
+              the lens. My work moves between documentary reportage, portraiture, and the quiet details in between.
             </p>
-            <p className="text-primary-secondary mb-8">
-              Explore my collections from around the world, each with its own unique perspective and narrative.
+            <p className="mb-8 text-primary-secondary">
+              Explore selected frames from the field, alongside a separate practice in digital forensics and incident
+              response.
             </p>
             <AnimatedButton href="/about" variant="outline" icon={<ArrowRight size={16} />}>
-              Learn More About khalil
+              More About Khalil
             </AnimatedButton>
           </motion.div>
           <motion.div

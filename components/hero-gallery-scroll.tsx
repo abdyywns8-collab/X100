@@ -49,7 +49,7 @@ export function HeroGalleryScroll() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.4 }}
         >
-          Cybersecurity Analyst (DFIR), Photojournalist &amp; Filmmaker. Crafting visual stories and securing digital systems.
+          Advanced DFIR &amp; Malware Analyst. Photojournalist &amp; Filmmaker.
         </motion.p>
         <div className="flex items-center flex-col md:flex-row justify-center gap-4">
           <motion.div

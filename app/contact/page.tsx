@@ -1,7 +1,7 @@
 "use client"
 
 import Image from "next/image"
-import { Mail, MapPin, Phone, Instagram, Twitter, Facebook, Youtube, Linkedin, Github } from "lucide-react"
+import { Mail, MapPin, Instagram, Facebook, Github } from "lucide-react"
 import { ContactForm } from "@/components/contact-form"
 import { motion } from "framer-motion"
 import FeaturedCollections from "@/components/featured-collections"
@@ -32,21 +32,22 @@ export default function ContactPage() {
           transition={{ duration: 0.8 }}
         >
           <h1 className="text-4xl md:text-5xl text-white mb-4">Contact</h1>
-          <p className="text-white/90 text-lg max-w-2xl">Part of your vision</p>
+          <p className="text-white/90 text-lg max-w-2xl">Editorial assignments, film, and forensic engagements.</p>
         </motion.div>
       </section>
 
       {/* Contact Section */}
-      <section className="py-16 mt-20 px-4 md:px-8 max-w-7xl mx-auto">
+      <section className="mx-auto mt-6 max-w-7xl px-4 py-10 md:mt-20 md:px-8 md:py-16">
         <div className="grid md:grid-cols-2 gap-12">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6 }}
           >
-            <h1 className="text-4xl md:text-5xl mb-6">Get in Touch</h1>
+            <h2 className="mb-6 text-4xl md:text-5xl">Get in Touch</h2>
             <p className="text-primary/60 mb-8 max-w-md">
-              I'm always open to discussing new projects, creative ideas or opportunities to be part of your vision.
+              For editorial commissions, documentary projects, brand work, or forensic engagements, reach me directly
+              through the details below.
             </p>
 
             <motion.div
@@ -73,8 +74,8 @@ export default function ContactPage() {
                 },
                 {
                   icon: <MapPin className="text-primary mt-1" size={20} />,
-                  title: "Location",
-                  content: "31.9514° S, 115.8617° E",
+                  title: "Availability",
+                  content: "Worldwide · Remote & field",
                 },
               ].map((item) => (
                 <motion.div
@@ -103,16 +104,31 @@ export default function ContactPage() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, delay: 0.6 }}
             >
-              <h3 className="text-xl mb-4">Keep Up To Date</h3>
+              <h3 className="text-xl mb-4">Follow &amp; Connect</h3>
               <div className="flex flex-wrap gap-1">
                 {[
-                  { icon: <Instagram size={26} />, label: "Instagram", href: "https://www.instagram.com/_khalil_mokran_officiel_" },
-                  { icon: <Facebook size={26} />, label: "Facebook", href: "https://www.facebook.com/share/1AAjKMqvLW/" },
-                  { icon: <Github size={26} />, label: "GitHub", href: "https://github.com/khalilx0x01" },
+                  {
+                    icon: <Instagram size={24} />,
+                    label: "Instagram — @_khalil_mokran_officiel_",
+                    href: "https://www.instagram.com/_khalil_mokran_officiel_/",
+                  },
+                  {
+                    icon: <Instagram size={24} />,
+                    label: "Instagram — @k_mokran_officiel",
+                    href: "https://www.instagram.com/k_mokran_officiel/",
+                  },
+                  {
+                    icon: <Facebook size={24} />,
+                    label: "Facebook — khalilx0x01_fb",
+                    href: "https://www.facebook.com/khalilx0x01_fb",
+                  },
+                  { icon: <Github size={24} />, label: "GitHub — khalilx0x01", href: "https://github.com/khalilx0x01" },
                 ].map((item) => (
                   <motion.a
                     key={item.label}
                     href={item.href}
+                    aria-label={item.label}
+                    title={item.label}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="p-3 bg-primary-secondary rounded-full transition-colors"
@@ -120,20 +136,31 @@ export default function ContactPage() {
                     whileTap={{ scale: 0.95 }}
                   >
                     {item.icon}
-                    {/* <span className="text-primary-foreground dark:text-primary-foreground">{item.label}</span> */}
                   </motion.a>
                 ))}
               </div>
+              <ul className="mt-4 flex flex-col gap-1 text-sm text-primary/60">
+                <li>
+                  <a href="https://www.instagram.com/_khalil_mokran_officiel_/" target="_blank" rel="noopener noreferrer" className="hover:text-primary transition-colors">
+                    @_khalil_mokran_officiel_
+                  </a>
+                </li>
+                <li>
+                  <a href="https://www.instagram.com/k_mokran_officiel/" target="_blank" rel="noopener noreferrer" className="hover:text-primary transition-colors">
+                    @k_mokran_officiel
+                  </a>
+                </li>
+              </ul>
             </motion.div>
           </motion.div>
 
           <motion.div
-            className="bg-primary dark:bg-primary-foreground p-8 rounded-2xl shadow-sm border border-border"
+            className="rounded-2xl border border-border bg-card p-6 text-card-foreground shadow-sm sm:p-8"
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.2 }}
           >
-            <h2 className="text-2xl mb-6">Send a Message</h2>
+            <h2 className="mb-6 text-2xl">Send a Message</h2>
             <ContactForm />
           </motion.div>
         </div>
@@ -155,24 +182,24 @@ export default function ContactPage() {
           <div className="space-y-8">
             {[
               {
-                question: "Do you offer prints of your photographs?",
+                question: "What assignments do you take?",
                 answer:
-                  "Yes, most of my photographs are available as fine art prints. You can inquire about specific images through the contact form.",
+                  "Editorial and documentary photography, portrait and brand commissions, and short-form film. I work independently through MOH PRODUCTION.",
               },
               {
-                question: "Are you available for commercial photography?",
+                question: "Can I license your photographs?",
                 answer:
-                  "Absolutely. I work with brands and publications on commercial projects. Please reach out with details about your project for a custom quote.",
+                  "Yes. Digital and print licensing is available for specific frames. Include the image title, intended use, and distribution in your message.",
               },
               {
-                question: "Do you offer photography workshops?",
+                question: "Do you take forensic engagements?",
                 answer:
-                  "Yes, I regularly host workshops both in-person and online. Join my newsletter to be notified when new workshop dates are announced.",
+                  "Yes. I work on incident response, malware analysis, and network or host forensics. Share the scope and constraints of the engagement by email.",
               },
               {
-                question: "Can I license your photos for my website/publication?",
+                question: "How should I get in touch?",
                 answer:
-                  "Yes, licensing options are available for both digital and print use. Please contact me with details about your intended use for licensing information.",
+                  "Use the form on this page or email me@khaliil.pro directly with the project outline, timeline, and intended use.",
               },
             ].map((item, index) => (
               <motion.div

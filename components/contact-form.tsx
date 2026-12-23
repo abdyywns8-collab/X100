@@ -1,97 +1,105 @@
 "use client"
 
-import { useState } from 'react'
-import { useForm, ValidationError } from '@formspree/react'
-import { ContactFormData } from '@/lib/types'
-import { cn } from '@/lib/utils'
+import { useState, type FormEvent } from "react"
+import { Mail, Send } from "lucide-react"
+import { cn } from "@/lib/utils"
 
 interface ContactFormProps {
   className?: string
 }
 
+const CONTACT_EMAIL = "me@khaliil.pro"
+
 export function ContactForm({ className }: ContactFormProps) {
-  const [state, handleSubmit] = useForm("xxxxxxxx") // Replace with your Formspree project ID
-  const [success, setSuccess] = useState(false)
+  const [prepared, setPrepared] = useState(false)
 
-  const handleSuccess = () => {
-    setSuccess(true)
-  }
+  const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault()
+    const form = event.currentTarget
+    const data = new FormData(form)
+    const name = String(data.get("name") ?? "").trim()
+    const email = String(data.get("email") ?? "").trim()
+    const message = String(data.get("message") ?? "").trim()
 
-  if (state.succeeded) {
-    return (
-      <div className="rounded-md bg-green-50 p-4 text-sm text-green-700">
-        Thank you for your message! We will get back to you soon.
-      </div>
-    )
+    if (!name || !email || !message) return
+
+    const subject = encodeURIComponent(`Project inquiry — ${name}`)
+    const body = encodeURIComponent(`${message}\n\n—\n${name}\n${email}`)
+    window.location.href = `mailto:${CONTACT_EMAIL}?subject=${subject}&body=${body}`
+    setPrepared(true)
   }
 
   return (
-    <form onSubmit={handleSubmit} className={cn('space-y-6', className)}>
-      {state.errors && state.errors.length > 0 && (
-        <div className="rounded-md bg-red-50 p-4 text-sm text-red-700">
-          {state.errors.map((error) => (
-            <p key={error.field}>{error.message}</p>
-          ))}
-        </div>
-      )}
+    <form onSubmit={handleSubmit} className={cn("flex flex-col gap-5", className)}>
       <div>
-        <label htmlFor="name" className="block text-sm font-medium text-primary">
+        <label htmlFor="name" className="mb-1.5 block text-sm font-medium text-card-foreground">
           Name
         </label>
         <input
           type="text"
           id="name"
           name="name"
+          autoComplete="name"
           required
-          className="mt-1 block w-full rounded-md border border-border px-3 py-2 shadow-sm focus:border-[1px] focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary"
+          className="block w-full rounded-md border border-input bg-background px-3 py-2 text-sm text-foreground shadow-sm placeholder:text-muted-foreground focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary"
         />
       </div>
+
       <div>
-        <label htmlFor="email" className="block text-sm font-medium text-primary">
+        <label htmlFor="email" className="mb-1.5 block text-sm font-medium text-card-foreground">
           Email
         </label>
         <input
           type="email"
           id="email"
           name="email"
+          autoComplete="email"
           required
-          className="mt-1 block w-full rounded-md border border-border px-3 py-2 shadow-sm focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary"
-        />
-        <ValidationError 
-          prefix="Email" 
-          field="email"
-          errors={state.errors}
+          className="block w-full rounded-md border border-input bg-background px-3 py-2 text-sm text-foreground shadow-sm placeholder:text-muted-foreground focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary"
         />
       </div>
+
       <div>
-        <label htmlFor="message" className="block text-sm font-medium text-primary">
+        <label htmlFor="message" className="mb-1.5 block text-sm font-medium text-card-foreground">
           Message
         </label>
         <textarea
           id="message"
           name="message"
           required
-          rows={4}
-          className="mt-1 block w-full rounded-md border border-border px-3 py-2 shadow-sm focus:border-[1px] focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary"
-        />
-        <ValidationError 
-          prefix="Message" 
-          field="message"
-          errors={state.errors}
+          rows={5}
+          className="block w-full resize-y rounded-md border border-input bg-background px-3 py-2 text-sm text-foreground shadow-sm placeholder:text-muted-foreground focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary"
         />
       </div>
-      <div>
-        <button
-          type="submit"
-          disabled={state.submitting}
-          className={cn(
-            'w-full rounded-md bg-primary px-4 py-2 text-sm font-medium text-white dark:text-primary-foreground shadow-sm hover:bg-primary/90 focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2',
-            state.submitting && 'cursor-not-allowed opacity-50'
-          )}
-        >
-          {state.submitting ? 'Sending...' : 'Send Message'}
-        </button>
-      </div>
+
+      <button
+        type="submit"
+        className="inline-flex w-full items-center justify-center gap-2 rounded-md bg-primary px-4 py-2.5 text-sm font-medium text-primary-foreground shadow-sm transition-colors hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+      >
+        <Send size={15} aria-hidden="true" />
+        Open email draft
+      </button>
+
+      <p className="text-xs leading-relaxed text-muted-foreground" aria-live="polite">
+        {prepared ? (
+          <span className="text-foreground">
+            <Mail size={14} className="mr-1.5 inline-block align-text-top" aria-hidden="true" />
+            Your email app should open with the message ready to send. If it doesn&apos;t, write directly to{" "}
+            <a href={`mailto:${CONTACT_EMAIL}`} className="underline underline-offset-2">
+              {CONTACT_EMAIL}
+            </a>
+            .
+          </span>
+        ) : (
+          <>
+            Submitting opens your email app with a draft addressed to{" "}
+            <a href={`mailto:${CONTACT_EMAIL}`} className="underline underline-offset-2">
+              {CONTACT_EMAIL}
+            </a>
+            .
+          </>
+        )}
+      </p>
     </form>
   )
 }
