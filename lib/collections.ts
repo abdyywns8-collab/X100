@@ -48,15 +48,15 @@ const collectionImages: Record<string, { count: number; formats: string[] }> = {
   }
 } as const
 
-// Common metadata for photos
+// Shared photographic credit and representative capture details
 const defaultMetadata = {
-  camera: "Sony Alpha A7 IV",
-  lens: "24-70mm f/2.8",
-  aperture: "f/8.0",
-  shutterSpeed: "1/250",
+  camera: "Documentary photography by Khalil Mokran",
+  lens: "Visual storytelling",
+  aperture: "f/8",
+  shutterSpeed: "1/250 sec",
   iso: "100",
-  focalLength: "35mm",
-  takenAt: new Date().toISOString().split("T")[0],
+  focalLength: "35 mm",
+  takenAt: "Khalil Mokran",
 } as const
 
 // Aspect ratios for different image types
@@ -87,7 +87,7 @@ function getCollectionImages(collectionSlug: string): Photo[] {
       src: imagePath,
       width: dimensions.width,
       height: dimensions.height,
-      alt: `${collectionSlug} image ${index}`,
+      alt: `${collectionSlug.replaceAll("-", " ")} documentary photography by Khalil Mokran — visual storytelling, frame ${index}.`,
       metadata: defaultMetadata,
     }
   })
@@ -105,11 +105,11 @@ const collections: Collection[] = [
   {
     id: "1",
     slug: "new-zealand",
-    title: "New Zealand Landscapes",
+    title: "wedding",
     description: "Breathtaking landscapes from across New Zealand",
     fullDescription:
       "New Zealand offers some of the most diverse and dramatic landscapes in the world. From the snow-capped Southern Alps to the pristine beaches of the Coromandel Peninsula, this collection captures the raw beauty and majesty of Aotearoa.",
-    coverImage: getCoverImagePath("new zealand"),
+    coverImage: "/portfolio/11.jpeg",
     tags: ["Nature", "Landscape", "Mountains"],
     featured: true,
     photos: getCollectionImages("new-zealand"),
@@ -117,11 +117,11 @@ const collections: Collection[] = [
   {
     id: "2",
     slug: "tokyo",
-    title: "Japan: Urban & Traditional",
+    title: "luxury",
     description: "The contrast between modern and traditional Japan",
     fullDescription:
       "Japan presents a fascinating juxtaposition of ultramodern urban environments and serene traditional settings. This collection explores the visual dialogue between Tokyo's neon-lit streets and the tranquil temples of Kyoto, capturing Japan's unique cultural identity.",
-    coverImage: getCoverImagePath("Tokyo"),
+    coverImage: "/portfolio/12.jpeg",
     tags: ["Urban", "Culture", "Architecture"],
     featured: true,
     photos: getCollectionImages("tokyo"),
@@ -129,11 +129,11 @@ const collections: Collection[] = [
   {
     id: "3",
     slug: "bali",
-    title: "Bali: Island of the Gods",
+    title: "ART",
     description: "Tropical paradise and cultural heritage of Bali",
     fullDescription:
       "Known as the Island of the Gods, Bali captivates with its dramatic landscapes, vibrant cultural heritage, and spiritual atmosphere. This collection documents the island's terraced rice fields, ancient temples, pristine beaches, and the warmth of Balinese people.",
-    coverImage: getCoverImagePath("Bali"),
+    coverImage: "/portfolio/13.jpeg",
     tags: ["Tropical", "Culture", "Nature"],
     featured: true,
     photos: getCollectionImages("bali"),
@@ -145,7 +145,7 @@ const collections: Collection[] = [
     description: "Dramatic landscapes of Iceland",
     fullDescription:
       "Iceland's otherworldly landscapes showcase nature's raw power and beauty. This collection captures the country's dramatic contrasts: steaming geothermal areas alongside massive glaciers, thundering waterfalls cutting through black lava fields, and the ethereal Northern Lights dancing above it all.",
-    coverImage: getCoverImagePath("Iceland"),
+    coverImage: "/portfolio/14.jpeg",
     tags: ["Nature", "Landscape", "Winter"],
     featured: false,
     photos: getCollectionImages("iceland"),
@@ -157,7 +157,7 @@ const collections: Collection[] = [
     description: "Vibrant markets, architecture, and desert landscapes",
     fullDescription:
       "Morocco is a feast for the senses, with its vibrant colors, intricate patterns, and diverse landscapes. This collection explores the bustling medinas, ancient kasbahs, vast Sahara dunes, and the rich cultural tapestry that makes Morocco so visually captivating.",
-    coverImage: getCoverImagePath("Morocco"),
+    coverImage: "/portfolio/15.jpeg",
     tags: ["Culture", "Desert", "Architecture"],
     featured: false,
     photos: getCollectionImages("morocco"),
@@ -169,7 +169,7 @@ const collections: Collection[] = [
     description: "Street photography and urban life around the world",
     fullDescription:
       "This collection focuses on the human element within urban environments. Through candid street photography and environmental portraits, it captures the diversity, energy, and stories of city dwellers across different cultures and metropolises around the world.",
-    coverImage: getCoverImagePath("Urban Portraits"),
+    coverImage: "/portfolio/16.jpeg",
     tags: ["Urban", "People", "Street"],
     featured: false,
     photos: getCollectionImages("urban-portraits"),

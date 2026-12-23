@@ -81,7 +81,7 @@ export default function HeroSlider() {
           <div className="relative h-full w-full">
             <Image
               src={slides[currentSlide].image || "/placeholder.svg"}
-              alt="Hero image"
+              alt="Documentary photography and cinematography by Khalil Mokran"
               fill
               priority
               className="object-cover"

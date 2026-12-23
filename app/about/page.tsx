@@ -12,7 +12,7 @@ export default function AboutPage() {
       <section className="relative h-[50vh] w-full">
         <Image
           src="/Iceland/iceland-7.jpg?height=800&width=1920"
-          alt="About X100"
+          alt="Documentary photography and visual storytelling by Khalil Mokran"
           fill
           priority
           className="object-cover"
@@ -42,7 +42,7 @@ export default function AboutPage() {
           >
             <Image
               src="/Iceland/iceland-12.jpg?height=1200&width=800"
-              alt="Photographer portrait"
+              alt="Khalil Mokran — photographer and visual storyteller"
               fill
               className="object-cover"
             />
@@ -53,7 +53,7 @@ export default function AboutPage() {
             transition={{ duration: 0.6, delay: 0.2 }}
             viewport={{ once: true }}
           >
-            <h2 className="text-3xl md:text-4xl mb-6">The Journey</h2>
+            <h2 className="text-3xl md:text-4xl mb-6">Khalil Mokran: The Journey</h2>
             <p className="text-primary mb-4">
               I'm a professional photographer with over 10 years of experience capturing moments around the world. My
               passion for photography began during a backpacking trip through Southeast Asia, where I discovered the

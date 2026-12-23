@@ -1,9 +1,37 @@
-import { Camera } from "lucide-react"
+import Image from "next/image"
+import { cn } from "@/lib/utils"
 
-export default function Logo({ size = 24 }: { size?: number }) {
+type LogoProps = {
+  className?: string
+  priority?: boolean
+  sizes?: string
+}
+
+// Theme switching is CSS-driven via the `.dark` class (next-themes, attribute="class"),
+// so the correct logo renders immediately with no hydration flash.
+export default function Logo({ className, priority = false, sizes = "(min-width: 1024px) 320px, 240px" }: LogoProps) {
   return (
-    <div className="relative flex items-center justify-center w-10 h-10 rounded-full bg-primary/10 dark:bg-primary/20">
-      <Camera size={size} className="text-primary" />
-    </div>
+    <span className={cn("relative inline-flex max-w-full items-center h-8", className)}>
+      <Image
+        src="/logo/moh-production-logo-black.png"
+        alt="Khalil Mokran"
+        width={2054}
+        height={234}
+        priority={priority}
+        sizes={sizes}
+        className="h-full w-auto max-w-full select-none [.dark_&]:hidden"
+        draggable={false}
+      />
+      <Image
+        src="/logo/moh-production-logo-white.png"
+        alt="Khalil Mokran"
+        width={2049}
+        height={242}
+        priority={priority}
+        sizes={sizes}
+        className="hidden h-full w-auto max-w-full select-none [.dark_&]:block"
+        draggable={false}
+      />
+    </span>
   )
 }

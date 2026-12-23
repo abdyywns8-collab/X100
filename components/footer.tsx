@@ -27,9 +27,8 @@ export default function Footer() {
           viewport={{ once: true }}
         >
           <div className="flex items-center gap-3 mb-4">
-            {/* <Logo /> */}
-            <Link href="/" className="font-old-london text-2xl font-bold inline-block text-foreground">
-              X100
+            <Link href="/" aria-label="Khalil Mokran home" className="inline-flex items-center">
+              <Logo className="h-7 md:h-8" />
             </Link>
           </div>
           <p className="text-muted-foreground max-w-md mb-6 max-w-xs">
@@ -38,7 +37,7 @@ export default function Footer() {
           </p>
           <div className="flex space-x-4 items-center">
             <motion.a
-              href="https://github.com/lilxyzz"
+              href="https://www.instagram.com/_khalil_mokran_officiel_"
               target="_blank"
               rel="noopener noreferrer"
               className="text-foreground hover:text-primary transition-colors"
@@ -49,18 +48,7 @@ export default function Footer() {
               <span className="sr-only">Instagram</span>
             </motion.a>
             <motion.a
-              href="https://github.com/lilxyzz"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-foreground hover:text-primary transition-colors"
-              whileHover={{ scale: 1.1 }}
-              whileTap={{ scale: 0.95 }}
-            >
-              <Twitter size={20} />
-              <span className="sr-only">Twitter</span>
-            </motion.a>
-            <motion.a
-              href="https://github.com/lilxyzz"
+              href="https://www.facebook.com/share/1AAjKMqvLW/"
               target="_blank"
               rel="noopener noreferrer"
               className="text-foreground hover:text-primary transition-colors"
@@ -70,30 +58,8 @@ export default function Footer() {
               <Facebook size={20} />
               <span className="sr-only">Facebook</span>
             </motion.a>
-              <motion.a
-                href="https://github.com/lilxyzz"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-foreground hover:text-primary transition-colors"
-                whileHover={{ scale: 1.1 }}
-                whileTap={{ scale: 0.95 }}
-              >
-                <Youtube size={20} />
-                <span className="sr-only">Youtube</span>
-            </motion.a>
-             {/* <motion.a
-                href="https://linkedin.com"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-foreground hover:text-primary transition-colors"
-                whileHover={{ scale: 1.1 }}
-                whileTap={{ scale: 0.95 }}
-              >
-                <Linkedin size={20} />
-                <span className="sr-only">Linkedin</span>
-            </motion.a> */}
              <motion.a
-                href="https://github.com/lilxyzz"
+                href="https://github.com/khalilx0x01"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="text-foreground hover:text-primary transition-colors"
@@ -142,7 +108,7 @@ export default function Footer() {
           <h3 className="section-title text-2xl mb-4">Contact</h3>
           <ul className="space-y-2 text-muted-foreground">
             <h4 className="text-primary">Email</h4>
-            <a href="mailto:contact@x100.com"><li>contact@x100.com</li></a> 
+            <a href="mailto:me@khaliil.pro"><li>me@khaliil.pro</li></a>
             {/* <li>Phone: +1 (555) 123-4567</li> */}
             <h4 className="text-primary">Location</h4>
             <li>39.1569° S, 175.6321° E</li>
@@ -158,8 +124,8 @@ export default function Footer() {
           transition={{ duration: 0.6 }}
           viewport={{ once: true }}
         >
-          © {new Date().getFullYear()} <Link href="https://travislord.xyz" target="_blank"
-                rel="noopener noreferrer" className="hover:text-primary transition-colors">TL</Link>. All rights reserved. 🕸️
+          © {new Date().getFullYear()} <Link href="https://github.com/khalilx0x01" target="_blank"
+                rel="noopener noreferrer" className="hover:text-primary transition-colors">Khalil Mokran</Link>. All rights reserved.
         </motion.p>
       </div>
     </motion.footer>

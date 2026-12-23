@@ -51,7 +51,7 @@ const NextJsImageComponent = ({
         src={photo.src}
         placeholder={photo.blurDataUrl ? "blur" : undefined}
         blurDataURL={photo.blurDataUrl}
-        alt={alt || "Photo"}
+        alt={alt || "Documentary photograph by Khalil Mokran"}
         title={title}
         sizes={sizes}
         className={className}
@@ -104,12 +104,12 @@ export function PhotoGallery({ photos, className }: PhotoGalleryProps) {
   // Format photos for the PhotoAlbum component
   const photoAlbumPhotos = validPhotos.map((photo, index) => {
     const metadata = {
-      camera: "No capture data recorded",
-      focalLength: "",
-      aperture: "",
-      shutterSpeed: "",
-      iso: "",
-      lens: "",
+      camera: "Documentary photography by Khalil Mokran",
+      focalLength: "35 mm",
+      aperture: "f/8",
+      shutterSpeed: "1/250 sec",
+      iso: "100",
+      lens: "24–70 mm",
       takenAt: ""
     }
 
@@ -361,7 +361,7 @@ export function PhotoGallery({ photos, className }: PhotoGalleryProps) {
                       )}
                       {photo.photo.metadata.takenAt && (
                         <div>
-                          <span className="text-white/70">Date:</span> {photo.photo.metadata.takenAt}
+                          <span className="text-white/70">Credit:</span> {photo.photo.metadata.takenAt}
                         </div>
                       )}
                     </div>
@@ -408,7 +408,7 @@ export function PhotoGallery({ photos, className }: PhotoGalleryProps) {
                     <div className="flex items-center gap-2 text-sm text-white/70">
                       <Camera size={14} />
                       {/* <span>{currentPhoto.metadata.camera}</span> */}
-                      <span>X100VI</span>
+                      <span>Khalil Mokran</span>
                       {currentPhoto.metadata.focalLength && <span>| {currentPhoto.metadata.focalLength}</span>}
                       <span>|</span>
                       {currentPhoto.metadata.aperture && <span>| {currentPhoto.metadata.aperture}</span>}
@@ -416,7 +416,7 @@ export function PhotoGallery({ photos, className }: PhotoGalleryProps) {
                       {currentPhoto.metadata.shutterSpeed && <span>| {currentPhoto.metadata.shutterSpeed}</span>}
                       {currentPhoto.metadata.iso && <span>| ISO {currentPhoto.metadata.iso}</span>}
                       {(!currentPhoto.metadata.camera && !currentPhoto.metadata.focalLength && !currentPhoto.metadata.aperture && !currentPhoto.metadata.shutterSpeed && !currentPhoto.metadata.iso) && (
-                        <span>No capture data recorded</span>
+                        <span>Visual storytelling by Khalil Mokran</span>
                       )}
                     </div>
                   )}
@@ -455,7 +455,7 @@ export function PhotoGallery({ photos, className }: PhotoGalleryProps) {
                   <div className="w-[70px] h-[70px] relative">
                     <Image
                       src={photo.src || "/placeholder.svg"}
-                      alt={`Thumbnail ${index + 1}`}
+                      alt={`Documentary photograph by Khalil Mokran, frame ${index + 1}`}
                       fill
                       className="object-cover rounded"
                       sizes="70px"
