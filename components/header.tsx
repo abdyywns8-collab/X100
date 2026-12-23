@@ -7,6 +7,7 @@ import { Menu, X } from "lucide-react"
 import { motion, AnimatePresence } from "framer-motion"
 import { ThemeToggle } from "./theme-toggle"
 import { SoundToggle } from "./sound-toggle"
+import { WorldSwitcher } from "./world-switcher"
 import Logo from "./logo"
 
 const navigation = [
@@ -68,13 +69,13 @@ export default function Header() {
           isScrolled ? "bg-background/90 backdrop-blur-md shadow-sm" : "bg-transparent"
         } ${!isVisible && !isMenuOpen ? "-translate-y-[80px]" : "translate-y-0"}`}
       >
-      <div className="mx-auto h-full max-w-8xl px-4 sm:px-6">
+      <div className="mx-auto h-full max-w-8xl px-3 sm:px-6">
         <div className="flex h-full items-center justify-between">
           <div className="flex min-w-0 flex-shrink-0 items-center">
             <Link
               href="/"
               aria-label="Khalil Mokran — MOH PRODUCTION home"
-              className="flex h-10 items-center justify-center rounded-full bg-background/90 px-3 transition-colors sm:px-4"
+              className="flex h-10 items-center justify-center rounded-full bg-background/90 px-2.5 transition-colors sm:px-4"
             >
               <Logo priority className="h-[15px] sm:h-6 md:h-5 lg:h-7" />
             </Link>
@@ -102,7 +103,10 @@ export default function Header() {
           </nav>
 
           <div className="flex flex-shrink-0 items-center gap-2">
-            <SoundToggle />
+            <WorldSwitcher variant="header" />
+            <div className="hidden sm:block">
+              <SoundToggle />
+            </div>
             <div className="hidden md:block">
               <ThemeToggle />
             </div>
@@ -181,7 +185,11 @@ export default function Header() {
                 )
               })}
 
-              <div className="mt-8 flex items-center gap-3">
+              <div className="mt-8">
+                <WorldSwitcher variant="menu" />
+              </div>
+
+              <div className="mt-4 flex items-center gap-3">
                 <SoundToggle />
                 <ThemeToggle />
               </div>

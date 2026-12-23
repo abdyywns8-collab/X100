@@ -6,6 +6,7 @@ import Header from "@/components/header"
 import Footer from "@/components/footer"
 import SoundEffects from "@/components/sound-effects"
 import SafariThemeColor from "@/components/safari-theme-color"
+import { WorldProvider } from "@/components/world-provider"
 
 const inter = Inter({
   subsets: ["latin"],
@@ -66,10 +67,12 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body>
         <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
           <SoundEffects>
-            <SafariThemeColor />
-            <Header />
-            <main>{children}</main>
-            <Footer />
+            <WorldProvider>
+              <SafariThemeColor />
+              <Header />
+              <main>{children}</main>
+              <Footer />
+            </WorldProvider>
           </SoundEffects>
         </ThemeProvider>
       </body>

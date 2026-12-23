@@ -44,23 +44,25 @@ export function CollectionContent({ collection }: Props) {
       </section>
 
       {/* Collection Info */}
-      <motion.section
-        className="py-12 px-4 md:px-8 max-w-5xl mx-auto mb-10 mt-10"
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.5, delay: 0.3 }}
-      >
-        <div className="prose max-w-none dark:prose-invert">
-          <p className="text-lg text-primary leading-relaxed">
-            {collection.fullDescription || collection.description}
-          </p>
-        </div>
-      </motion.section>
+      {collection.fullDescription && (
+        <motion.section
+          className="py-12 px-4 md:px-8 max-w-5xl mx-auto mb-10 mt-10"
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.5, delay: 0.3 }}
+        >
+          <div className="prose max-w-none dark:prose-invert">
+            <p className="text-lg text-primary leading-relaxed">{collection.fullDescription}</p>
+          </div>
+        </motion.section>
+      )}
 
       {/* Photo Gallery */}
-      <section className="py-8 px-4 md:px-8 max-w-[90%] mx-auto mb-20">
-        <PhotoGallery photos={collection.photos} />
-      </section>
+      {collection.photos.length > 0 && (
+        <section className="py-8 px-4 md:px-8 max-w-[90%] mx-auto mb-20">
+          <PhotoGallery photos={collection.photos} />
+        </section>
+      )}
 
       {/* Featured Collections */}
       <section className="mt-20 mb-20 py-20 px-4 md:px-8">

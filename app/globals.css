@@ -73,6 +73,53 @@
 }
 
 @layer base {
+  :root {
+    --world-accent: 160 84% 32%;
+  }
+
+  .dark {
+    --world-accent: 158 75% 50%;
+  }
+
+  html[data-world="dfir"] {
+    --ring: 160 84% 32%;
+    --border: 160 18% 82%;
+    --input: 160 18% 82%;
+  }
+
+  html.dark[data-world="dfir"] {
+    --ring: 158 75% 50%;
+    --border: 160 22% 17%;
+    --input: 160 22% 17%;
+    --secondary: 160 14% 13%;
+    --muted: 160 14% 13%;
+    --accent: 160 14% 13%;
+  }
+
+  html[data-world="dfir"] ::selection {
+    background: hsl(var(--world-accent) / 0.3);
+  }
+
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.5s ease;
+    background-image:
+      linear-gradient(hsl(var(--world-accent) / 0.09) 1px, transparent 1px),
+      linear-gradient(90deg, hsl(var(--world-accent) / 0.09) 1px, transparent 1px);
+    background-size: 40px 40px;
+    -webkit-mask-image: linear-gradient(to bottom, #000 0%, transparent 85%);
+    mask-image: linear-gradient(to bottom, #000 0%, transparent 85%);
+  }
+
+  html[data-world="dfir"] body::before {
+    opacity: 1;
+  }
+
   * {
     @apply border-border;
   }
