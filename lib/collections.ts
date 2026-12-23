@@ -129,12 +129,11 @@ const collections: Collection[] = [
     slug: "bali",
     title: "ART",
     description: "Tropical paradise and cultural heritage of Bali",
-    fullDescription:
-      "Known as the Island of the Gods, Bali captivates with its dramatic landscapes, vibrant cultural heritage, and spiritual atmosphere. This collection documents the island's terraced rice fields, ancient temples, pristine beaches, and the warmth of Balinese people.",
+    fullDescription: "",
     coverImage: "/portfolio/13.jpeg",
     tags: ["Tropical", "Culture", "Nature"],
     featured: true,
-    photos: getCollectionImages("bali"),
+    photos: [],
   },
   {
     id: "4",

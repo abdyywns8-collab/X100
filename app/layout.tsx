@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next"
-import { Inter, Noto_Sans_Arabic } from "next/font/google"
+import { Fira_Sans, Inter, Noto_Sans_Arabic } from "next/font/google"
 import "./globals.css"
 import { ThemeProvider } from "@/components/theme-provider"
 import Header from "@/components/header"
@@ -16,6 +16,12 @@ const inter = Inter({
 const arabic = Noto_Sans_Arabic({
   subsets: ["arabic"],
   variable: "--font-arabic",
+})
+
+const firaSans = Fira_Sans({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-fira-sans",
 })
 
 export const metadata: Metadata = {
@@ -63,7 +69,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${inter.variable} ${arabic.variable} bg-background`} suppressHydrationWarning>
+    <html lang="en" className={`${inter.variable} ${arabic.variable} ${firaSans.variable} bg-background`} suppressHydrationWarning>
       <body>
         <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
           <SoundEffects>
