@@ -118,12 +118,10 @@ export default function AboutPage() {
               Khalil Mokran
             </h1>
             <p
-              lang="ar"
-              dir="rtl"
-              style={{ fontFamily: "var(--font-arabic)" }}
+              style={{ fontFamily: "var(--font-fira-sans), sans-serif" }}
               className="mt-3 w-fit text-xl leading-relaxed text-foreground/75"
             >
-              الخليل مقرن
+              khalil mokran
             </p>
             <p className="mt-5 max-w-2xl text-balance text-lg leading-relaxed text-foreground/80 sm:text-xl">
               Independent Photojournalist &amp; Filmmaker. Advanced DFIR &amp; Malware Analyst.
