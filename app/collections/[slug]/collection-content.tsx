@@ -1,7 +1,6 @@
 "use client"
 
 import Image from "next/image"
-import { PhotoGallery } from "@/components/photo-gallery"
 import TagList from "@/components/tag-list"
 import { motion } from "framer-motion"
 import type { Collection } from "@/lib/types"
@@ -55,13 +54,6 @@ export function CollectionContent({ collection }: Props) {
             <p className="text-lg text-primary leading-relaxed">{collection.fullDescription}</p>
           </div>
         </motion.section>
-      )}
-
-      {/* Photo Gallery */}
-      {collection.photos.length > 0 && (
-        <section className="py-8 px-4 md:px-8 max-w-[90%] mx-auto mb-20">
-          <PhotoGallery photos={collection.photos} />
-        </section>
       )}
 
       {/* Featured Collections */}
