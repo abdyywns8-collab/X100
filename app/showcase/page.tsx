@@ -30,9 +30,9 @@ export default function ShowcasePage() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8 }}
         >
-          <h1 className="text-4xl md:text-5xl text-white mb-4">Photography Collections</h1>
-          <p className="text-white/90 text-lg max-w-2xl">
-            Explore my diverse portfolio of photography from around the world
+          <h2 className="mb-4 text-4xl text-white md:text-5xl">Photography Collections</h2>
+          <p className="max-w-2xl text-lg text-white/90">
+            Longer series and photo stories, grouped by place and subject.
           </p>
         </motion.div>
       </section>

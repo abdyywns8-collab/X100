@@ -12,6 +12,7 @@ const config: Config = {
       fontFamily: {
         sans: ["var(--font-inter)"],
         oldLondon: ["var(--font-old-london)"],
+        arabic: ["var(--font-arabic)"],
       },
       colors: {
         border: "hsl(var(--border))",

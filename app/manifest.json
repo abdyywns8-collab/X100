@@ -1,7 +1,9 @@
 {
-  "name": "X100",
-  "short_name": "X100",
-  "description": "Next.js Theme Photography portfolio",
-  "start_url": "/"
-  
+  "name": "MOH PRODUCTION — Khalil Mokran",
+  "short_name": "MOH PRODUCTION",
+  "description": "Photojournalism, film, and digital forensics by Khalil Mokran.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#000000",
+  "theme_color": "#000000"
 }

@@ -1,11 +1,12 @@
 "use client"
 
-import { useState, useEffect } from "react"
+import { useEffect, useState } from "react"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
 import { Menu, X } from "lucide-react"
 import { motion, AnimatePresence } from "framer-motion"
 import { ThemeToggle } from "./theme-toggle"
+import { SoundToggle } from "./sound-toggle"
 import Logo from "./logo"
 
 const navigation = [
@@ -25,141 +26,169 @@ export default function Header() {
   useEffect(() => {
     const handleScroll = () => {
       const currentScrollY = window.scrollY
-      const isMobile = window.innerWidth < 768 // Check if device is mobile
-      
-      // Update scrolled state
-      if (currentScrollY > 10) {
-        setIsScrolled(true)
-      } else {
-        setIsScrolled(false)
-      }
+      const isMobile = window.innerWidth < 768
 
-      // Handle header visibility - only hide after 20px scroll on mobile
+      setIsScrolled(currentScrollY > 10)
+
       if (isMobile) {
-        if (currentScrollY > 20 && currentScrollY > lastScrollY) {
-          // Scrolling down and past 20px
-          setIsVisible(false)
-        } else {
-          // Scrolling up or before 20px
-          setIsVisible(true)
-        }
+        setIsVisible(!(currentScrollY > 20 && currentScrollY > lastScrollY))
       } else {
-        // Desktop behavior
-        if (currentScrollY > lastScrollY) {
-          setIsVisible(false)
-        } else {
-          setIsVisible(true)
-        }
+        setIsVisible(!(currentScrollY > lastScrollY && currentScrollY > 20))
       }
 
       setLastScrollY(currentScrollY)
     }
 
-    window.addEventListener("scroll", handleScroll)
+    window.addEventListener("scroll", handleScroll, { passive: true })
     return () => window.removeEventListener("scroll", handleScroll)
   }, [lastScrollY])
 
+  useEffect(() => {
+    setIsMenuOpen(false)
+  }, [pathname])
+
+  useEffect(() => {
+    if (!isMenuOpen) return
+    const previousOverflow = document.body.style.overflow
+    document.body.style.overflow = "hidden"
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setIsMenuOpen(false)
+    }
+    window.addEventListener("keydown", handleKeyDown)
+    return () => {
+      document.body.style.overflow = previousOverflow
+      window.removeEventListener("keydown", handleKeyDown)
+    }
+  }, [isMenuOpen])
+
   return (
-    <header
-      className={`fixed top-2 left-2 right-2 z-50 transition-all duration-300 header-height ${
-        isScrolled ? "bg-background backdrop-blur-md shadow-sm" : "bg-transparent"
-      } ${!isVisible ? "-translate-y-[80px]" : "translate-y-0"}`}
-    >
-      <div className="max-w-8xl mx-auto px-4 sm:px-6 h-full">
-        <div className="flex justify-between items-center h-full">
-          {/* Logo and Brand */}
-          <div className="flex-shrink-0 flex items-center gap-3">
+    <>
+      <header
+        className={`fixed left-2 right-2 top-2 z-50 header-height transition-all duration-300 ${
+          isScrolled ? "bg-background/90 backdrop-blur-md shadow-sm" : "bg-transparent"
+        } ${!isVisible && !isMenuOpen ? "-translate-y-[80px]" : "translate-y-0"}`}
+      >
+      <div className="mx-auto h-full max-w-8xl px-4 sm:px-6">
+        <div className="flex h-full items-center justify-between">
+          <div className="flex min-w-0 flex-shrink-0 items-center">
             <Link
               href="/"
-              aria-label="Khalil Mokran home"
-              className="flex items-center justify-center h-10 px-4 rounded-full bg-background/90 transition-colors"
+              aria-label="Khalil Mokran — MOH PRODUCTION home"
+              className="flex h-10 items-center justify-center rounded-full bg-background/90 px-3 transition-colors sm:px-4"
             >
-              <Logo priority className="h-5 sm:h-6 md:h-5 lg:h-7" />
+              <Logo priority className="h-[15px] sm:h-6 md:h-5 lg:h-7" />
             </Link>
           </div>
-        
 
-          {/* Desktop Navigation - Centered */}
-          <nav className="hidden md:flex absolute left-1/2 transform -translate-x-1/2 space-x-8 items-center p-3 text-2xl  duration-300w-10 h-10 flex items-center justify-center rounded-full bg-background/90 text-primary transition-colors">
-            {navigation.map((item) => (
-              <Link
-                key={item.name}
-                href={item.href}
-                className={`${
-                  pathname === item.href ? "text-primary font-medium border-b-[1px] border-border" : "hover:text-primary/80"
-                } ${
-                  isScrolled || pathname !== "/" ? "text-foreground" : "text-primary"
-                } px-1 py-2 text-sm transition-colors`}
-              >
-                {item.name}
-              </Link>
-            ))}
+          <nav
+            aria-label="Primary navigation"
+            className="absolute left-1/2 hidden -translate-x-1/2 items-center gap-8 rounded-full bg-background/90 p-3 text-2xl transition-colors md:flex"
+          >
+            {navigation.map((item) => {
+              const isActive = pathname === item.href || (item.href !== "/" && pathname.startsWith(item.href))
+              return (
+                <Link
+                  key={item.name}
+                  href={item.href}
+                  aria-current={isActive ? "page" : undefined}
+                  className={`px-1 py-2 text-sm transition-colors ${
+                    isActive ? "border-b border-border font-medium text-primary" : "hover:text-primary/80"
+                  } ${isScrolled || pathname !== "/" ? "text-foreground" : "text-primary"}`}
+                >
+                  {item.name}
+                </Link>
+              )
+            })}
           </nav>
 
-          {/* Theme Toggle at the end of the header */}
-          <div className="flex-shrink-0 md:block toggle-container">
-            <ThemeToggle />
-          </div>
+          <div className="flex flex-shrink-0 items-center gap-2">
+            <SoundToggle />
+            <div className="hidden md:block">
+              <ThemeToggle />
+            </div>
 
-          {/* Mobile menu button */}
-          <div className="md:hidden duration-300w-10 h-10 flex items-center justify-center rounded-full bg-background text-primary transition-colors">
-            <motion.button
-              whileTap={{ scale: 0.95 }}
-              type="button"
-              className={`${isScrolled || pathname !== "/" ? "text-primary" : "text-primary"} p-2`}
-              onClick={() => setIsMenuOpen(true)}
-            >
-              <span className="sr-only">Open menu</span>
-              <Menu className="h-6 w-6" aria-hidden="true" />
-            </motion.button>
+            <div className="flex h-10 w-10 items-center justify-center rounded-full bg-background text-primary transition-colors md:hidden">
+              <motion.button
+                whileTap={{ scale: 0.95 }}
+                type="button"
+                className="p-2 text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                onClick={() => setIsMenuOpen(true)}
+                aria-label="Open menu"
+                aria-expanded={isMenuOpen}
+                aria-controls="mobile-navigation"
+                data-sound="soft"
+              >
+                <Menu className="h-6 w-6" aria-hidden="true" />
+              </motion.button>
+            </div>
           </div>
         </div>
       </div>
+      </header>
 
-      {/* Mobile menu */}
       <AnimatePresence>
         {isMenuOpen && (
           <motion.div
+            id="mobile-navigation"
             initial={{ opacity: 0, x: "100%" }}
             animate={{ opacity: 1, x: 0 }}
             exit={{ opacity: 0, x: "100%" }}
-            transition={{ type: "spring", damping: 25, stiffness: 300 }}
-            className="fixed inset-0 z-[100] bg-primary-foreground backdrop-blur-lg flex flex-col min-h-screen rounded-3xl border-border border-[1px] "
+            transition={{ type: "spring", damping: 28, stiffness: 300 }}
+            className="fixed inset-0 z-[100] flex min-h-[100dvh] flex-col bg-background/95 backdrop-blur-2xl"
           >
-            <div className="p-4 flex items-center justify-between">
-              <Link href="/" aria-label="Khalil Mokran home" className="pl-2" onClick={() => setIsMenuOpen(false)}>
+            <div className="flex items-center justify-between p-4">
+              <Link
+                href="/"
+                aria-label="Khalil Mokran — MOH PRODUCTION home"
+                className="pl-2"
+                onClick={() => setIsMenuOpen(false)}
+              >
                 <Logo className="h-6" />
               </Link>
               <motion.button
                 whileTap={{ scale: 0.95 }}
                 type="button"
-                className="text-foreground p-2"
+                className="p-2 text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                 onClick={() => setIsMenuOpen(false)}
+                aria-label="Close menu"
+                data-sound="soft"
               >
-                <span className="sr-only">Close menu</span>
                 <X className="h-6 w-6" aria-hidden="true" />
               </motion.button>
             </div>
-            <nav className="flex-1 flex flex-col items-center pt-32">
-              {navigation.map((item) => (
-                <Link
-                  key={item.name}
-                  href={item.href}
-                  className={`block px-4 py-3 text-3xl font-old-london ${
-                    pathname === item.href ? "text-primary font-medium" : "text-foreground hover:text-primary/80"
-                  }`}
-                  onClick={() => setIsMenuOpen(false)}
-                >
-                  {item.name}
-                </Link>
-              ))}
-              <div className="mt-4">
+
+            <nav aria-label="Mobile navigation" className="flex flex-1 flex-col items-center pt-24">
+              {navigation.map((item, index) => {
+                const isActive = pathname === item.href || (item.href !== "/" && pathname.startsWith(item.href))
+                return (
+                  <motion.div
+                    key={item.name}
+                    initial={{ opacity: 0, y: 14 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ delay: 0.08 + index * 0.05, duration: 0.35 }}
+                  >
+                    <Link
+                      href={item.href}
+                      aria-current={isActive ? "page" : undefined}
+                      className={`block px-4 py-3 font-old-london text-3xl ${
+                        isActive ? "font-medium text-primary" : "text-foreground hover:text-primary/80"
+                      }`}
+                      onClick={() => setIsMenuOpen(false)}
+                    >
+                      {item.name}
+                    </Link>
+                  </motion.div>
+                )
+              })}
+
+              <div className="mt-8 flex items-center gap-3">
+                <SoundToggle />
                 <ThemeToggle />
               </div>
             </nav>
           </motion.div>
         )}
       </AnimatePresence>
-    </header>
+    </>
   )
 }

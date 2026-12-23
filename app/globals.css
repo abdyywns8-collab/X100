@@ -5,6 +5,7 @@
 :root {
   --font-inter: "Inter", sans-serif;
   --font-old-london: "Old London";
+  --font-arabic: "Noto Sans Arabic", sans-serif;
 }
 
 @layer utilities {
